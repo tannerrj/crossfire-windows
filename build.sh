@@ -9,8 +9,9 @@ SRCDIR="$HOME/crossfire/crossfire-server"
 ARCHDIR="$HOME/crossfire/crossfire-arch"
 MAPSDIR="$HOME/crossfire/crossfire-maps"
 STAGINGDIR="$HOME/crossfire-staging/usr/local/crossfire"
-PATCHDIR="$(dirname "$0")/patches"
-INSTALLERDIR="$(dirname "$0")/installer"
+SCRIPTDIR="$(cd "$(dirname "$0")" && pwd)"
+PATCHDIR="$SCRIPTDIR/patches"
+INSTALLERDIR="$SCRIPTDIR/installer"
 BUILDDIR="$HOME"
 
 echo "=== Crossfire Windows Build Script ==="
@@ -65,7 +66,7 @@ cd "$SRCDIR"
 for patch in "$PATCHDIR"/*.diff; do
     name=$(basename "$patch")
     echo "  Applying $name..."
-    git apply --check "$patch" 2>/dev/null && git apply "$patch" \
+    git apply --ignore-whitespace --check "$patch" 2>/dev/null && git apply --ignore-whitespace "$patch" \
         || echo "  WARNING: $name already applied or failed, skipping."
 done
 
@@ -183,7 +184,7 @@ echo "  Python stdlib bundled."
 # Step 8: Generate NSIS installer script
 echo "[8/9] Generating NSIS installer script..."
 cd "$BUILDDIR"
-GITVER="git-$(git -C "$(dirname "$0")" log --format='%h' -1 | cut -c1-7)"
+GITVER="git-$(git -C "$SCRIPTDIR" log --format='%h' -1 | cut -c1-7)"
 echo "  Version: $GITVER"
 python3 "$INSTALLERDIR/write_nsi.py" "$GITVER" \
     "$(cygpath -m "$BUILDDIR/crossfire-installer.nsi")"
