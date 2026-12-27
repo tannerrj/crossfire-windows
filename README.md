@@ -10,8 +10,8 @@ for Windows 10/11 (64-bit) using MSYS2 UCRT64.
 
 | Item | Value |
 |---|---|
-| Upstream base | `2f3c503af` (v1.75.0-1756) |
-| Installer | `CrossfireServer-git-4765bbb-Setup.exe` |
+| Upstream base | `b0edaac76` |
+| Installer | `CrossfireServer-git-ad47af5-Setup.exe` |
 | Version source | This repo's git commit hash |
 | Tested on | Windows 10, Windows 11 (clean install, no MSYS2) |
 | Python stdlib | Bundled (no MSYS2 required on target machine) |
@@ -61,7 +61,7 @@ The installer bundles the complete Crossfire game data set:
 - Python scripts for CFBank, CFMail, CFShop, Guilds
 - All help files, i18n data, and configuration
 
-Map content is updated to match upstream `2f3c503af`.
+Map content is updated to match upstream `b0edaac76`.
 
 ## Windows Service
 
