@@ -49,10 +49,10 @@ jobs:
       - name: Apply Windows patches
         run: |
           cd $GITHUB_WORKSPACE/crossfire/crossfire-server
-          git apply ../../crossfire-windows/patches/output_file.cpp.diff
-          git apply ../../crossfire-windows/patches/plugins.cpp.diff
-          git apply ../../crossfire-windows/patches/init.cpp.diff
-          git apply ../../crossfire-windows/patches/loop.cpp.diff
+          git apply --ignore-whitespace ../../crossfire-windows/patches/output_file.cpp.diff
+          git apply --ignore-whitespace ../../crossfire-windows/patches/plugins.cpp.diff
+          git apply --ignore-whitespace ../../crossfire-windows/patches/init.cpp.diff
+          git apply --ignore-whitespace ../../crossfire-windows/patches/loop.cpp.diff
 
       - name: Configure
         run: |
@@ -180,10 +180,10 @@ jobs:
       - name: Apply Windows patches
         run: |
           cd $GITHUB_WORKSPACE/crossfire/crossfire-server
-          git apply ../../crossfire-windows/patches/output_file.cpp.diff
-          git apply ../../crossfire-windows/patches/plugins.cpp.diff
-          git apply ../../crossfire-windows/patches/init.cpp.diff
-          git apply ../../crossfire-windows/patches/loop.cpp.diff
+          git apply --ignore-whitespace ../../crossfire-windows/patches/output_file.cpp.diff
+          git apply --ignore-whitespace ../../crossfire-windows/patches/plugins.cpp.diff
+          git apply --ignore-whitespace ../../crossfire-windows/patches/init.cpp.diff
+          git apply --ignore-whitespace ../../crossfire-windows/patches/loop.cpp.diff
 
       - name: Configure and build server
         run: |
