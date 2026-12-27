@@ -32,7 +32,7 @@ crossfire-windows/
 - **OS**: Windows 10/11 64-bit
 - **Shell**: MSYS2 UCRT64
 - **Compiler**: GCC (mingw-w64-ucrt-x86_64-gcc)
-- **Python**: 3.14 (mingw-w64-ucrt-x86_64-python3)
+- **Python**: 3.14 (mingw-w64-ucrt-x86_64-python)
 - **Installer**: NSIS (makensis)
 - **Source**: Crossfire server v1.75.0 from SourceForge
 

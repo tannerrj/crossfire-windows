@@ -30,7 +30,7 @@ jobs:
           update: true
           install: >-
             mingw-w64-ucrt-x86_64-gcc
-            mingw-w64-ucrt-x86_64-python3
+            mingw-w64-ucrt-x86_64-python
             mingw-w64-ucrt-x86_64-sqlite3
             autoconf
             automake
@@ -148,7 +148,7 @@ jobs:
           update: true
           install: >-
             mingw-w64-ucrt-x86_64-gcc
-            mingw-w64-ucrt-x86_64-python3
+            mingw-w64-ucrt-x86_64-python
             mingw-w64-ucrt-x86_64-sqlite3
             mingw-w64-ucrt-x86_64-nsis
             autoconf

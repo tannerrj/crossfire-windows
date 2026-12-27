@@ -21,7 +21,7 @@ echo ""
 echo "[0/9] Checking dependencies..."
 pacman -S --needed --noconfirm \
     mingw-w64-ucrt-x86_64-gcc \
-    mingw-w64-ucrt-x86_64-python3 \
+    mingw-w64-ucrt-x86_64-python \
     mingw-w64-ucrt-x86_64-sqlite3 \
     mingw-w64-ucrt-x86_64-nsis \
     autoconf automake libtool make git pkgconf flex
