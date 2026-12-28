@@ -144,6 +144,10 @@ echo "  cfpython.dll built."
 
 # Step 7: Install server to staging directory, then sync freshly built binaries
 echo "[7/9] Syncing staging directory..."
+# Clean staging first so files removed or renamed upstream (maps, arch,
+# scripts) don't linger in the installer. Everything below repopulates it.
+echo "  Cleaning old staging directory..."
+rm -rf "$HOME/crossfire-staging"
 cd "$SRCDIR"
 make install DESTDIR="$HOME/crossfire-staging"
 cp -v "$SRCDIR/server/crossfire-server.exe" \
