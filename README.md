@@ -11,7 +11,6 @@ for Windows 10/11 (64-bit) using MSYS2 UCRT64.
 | Item | Value |
 |---|---|
 | Upstream base | `b0edaac76` |
-| Installer | `CrossfireServer-git-ad47af5-Setup.exe` |
 | Version source | This repo's git commit hash |
 | Tested on | Windows 10, Windows 11 (clean install, no MSYS2) |
 | Python stdlib | Bundled (no MSYS2 required on target machine) |
