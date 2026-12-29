@@ -240,6 +240,16 @@ Section "Crossfire Server" SecMain
     CreateShortcut "$SMPROGRAMS\\Crossfire Server\\Uninstall.lnk" \\
         "$INSTDIR\\uninstall.exe"
 
+    ; Desktop shortcut (All Users desktop), independent of Start Menu indexing
+    SetShellVarContext all
+    CreateShortcut "$DESKTOP\\Crossfire Server.lnk" \\
+        "$INSTDIR\\start-server.bat" "" \\
+        "$INSTDIR\\bin\\crossfire-server.exe" 0
+
+    ; Ask the shell to refresh so the new shortcuts appear without a re-login
+    ; (SHCNE_ASSOCCHANGED = 0x08000000, SHCNF_IDLIST = 0)
+    System::Call 'shell32::SHChangeNotify(i 0x08000000, i 0, p 0, p 0)'
+
 SectionEnd
 
 Section /o "Install as Windows Service" SecService
@@ -295,6 +305,12 @@ Section "Uninstall"
     Delete "$SMPROGRAMS\\Crossfire Server\\Stop Service.lnk"
     Delete "$SMPROGRAMS\\Crossfire Server\\Uninstall.lnk"
     RMDir "$SMPROGRAMS\\Crossfire Server"
+
+    SetShellVarContext all
+    Delete "$DESKTOP\\Crossfire Server.lnk"
+    SetShellVarContext current
+    Delete "$DESKTOP\\Crossfire Server.lnk"
+    System::Call 'shell32::SHChangeNotify(i 0x08000000, i 0, p 0, p 0)'
 
     ; Remove Windows service if registered (stops it first, then deletes)
     ExecWait '"$INSTDIR\\bin\\crossfire-server.exe" -unregsrv'
