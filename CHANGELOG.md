@@ -8,6 +8,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [Unreleased]
 
 ### Added
+- **Desktop shortcut** — installer creates a `Crossfire Server` shortcut on
+  the All Users Desktop (launches `start-server.bat`), so the server can be
+  started without relying on Start Menu indexing; removed by the uninstaller
+- **Shell refresh** — installer and uninstaller call `SHChangeNotify` so
+  Windows rescans shortcuts without requiring a sign-out
 - **Windows Service support** — optional NSIS component installs and starts
   the server as a Windows service (`CrossfireServer`)
   - Service auto-starts at boot; survives user logout
@@ -19,6 +24,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
     via `win32_stub.cpp`; installer registers/unregisters service automatically
 
 ### Changed
+- Rebased on upstream `b0edaac76`; `plugins.cpp.diff` regenerated for the
+  upstream `initPlugins()` refactor
+- `build.sh` fixes: absolute script paths (no longer break after `cd`),
+  `git apply --ignore-whitespace` so patches apply to CRLF trees under MSYS2,
+  and the staging directory is cleaned before install so files removed
+  upstream don't linger in the installer
+- MSYS2 Python package renamed to `mingw-w64-ucrt-x86_64-python` (the
+  `python3` name no longer resolves, which broke the CI MSYS2 setup step)
 - **Installer version now derived from this repo** — `GITVER` is taken from
   the `crossfire-windows` git commit hash instead of the upstream server
   source. Installer filenames now track packaging changes (e.g.

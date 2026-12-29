@@ -94,7 +94,8 @@ server runs on clean Windows installs without MSYS2:
 1. Download the latest installer from the [Releases](https://github.com/tannerrj/crossfire-windows/releases) page
 2. Right-click the `.exe` and select **Run as Administrator**
 3. Follow the on-screen prompts
-4. Launch from **Start Menu → All Apps → Crossfire Server → Start Server**
+4. Launch from the **Crossfire Server** shortcut on your Desktop, or from
+   **Start Menu → All Apps → Crossfire Server → Start Server**
 
 > **Note:** Windows SmartScreen may show a warning since the installer is
 > unsigned. Click **More info → Run anyway** to proceed.
@@ -107,7 +108,7 @@ The recommended client is the [GTK client](https://crossfire.real-time.com/clien
 ## Known Issues
 
 - **Start Menu search** — The server may not appear in Start Menu search on
-  some Windows 11 installs. Use All Apps → C → Crossfire Server instead.
+  some Windows 11 installs. Use the Desktop shortcut or All Apps → C → Crossfire Server instead.
 - **Unsigned installer** — SmartScreen will warn about the unsigned installer.
   Click More info → Run anyway.
 
